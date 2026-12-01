@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>Dashboard | SariSari OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">S</span>
+      <span>SariSari <b>OS</b></span>
+    </div>
+
+    <button id="logoutBtn" class="menu-btn">
+      Logout
+    </button>
+  </header>
+
+  <main style="width:100%;max-width:900px;margin:auto;padding:25px 0;">
+
+    <p class="eyebrow">STORE MANAGEMENT</p>
+
+    <h1 style="font-size:32px;">
+      Welcome,<br>
+      <span id="ownerName">Store Owner</span>
+    </h1>
+
+    <p class="subtitle">
+      Your store overview and management center.
+    </p>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:30px 0;">
+
+      
+<a href="products.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>📦 Products</h3>
+  <p>Manage your inventory</p>
+  <p style="color:#d4af37;margin-top:12px;">
+    Open Inventory →
+  </p>
+
+</a>
+
+
+      <a href="sales.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>🛒 Sales / POS</h3>
+  <p>Record store sales</p>
+
+  <p style="color:#d4af37;margin-top:12px;">
+    Open POS →
+  </p>
+
+</a>
+      
+<a href="sales-history.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>🧾 Sales History</h3>
+
+  <p>View all store transactions</p>
+
+  <p style="color:#d4af37;margin-top:12px;">
+    View Sales History →
+  </p>
+
+</a>
+
+
+      <a href="customers.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>👥 Customers</h3>
+  <p>Manage customers</p>
+  <p style="color:#d4af37;margin-top:12px;">
+    Open Customers →
+  </p>
+
+      </a>
+
+      
+<a href="debts.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>💳 Debts Management</h3>
+  <p>Manage customer debts and payments</p>
+  <p style="color:#d4af37;margin-top:12px;">
+    Open Debts →
+  </p>
+
+</a>
+
+
+      <a href="expenses.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>💰 Expenses</h3>
+  <p>Record and manage store expenses</p>
+
+  <p style="color:#d4af37;margin-top:12px;">
+    Open Expenses →
+  </p>
+
+</a>
+
+      <a href="reports.html" class="service-card"
+   style="display:block;text-decoration:none;color:inherit;">
+
+  <h3>📊 Reports</h3>
+  <p>View business reports and financial performance</p>
+
+  <p style="color:#d4af37;margin-top:12px;">
+    Open Reports →
+  </p>
+
+</a>
+
+    </section>
+
+    <p id="dashboardMessage" style="color:#9ca9a1;"></p>
+
+  </main>
+
+  <footer>
+    <p>© 2026 SariSari OS</p>
+    <p>Smart Store Management System</p>
+  </footer>
+
+</div>
+
+<script type="module" src="dashboard.js"></script>
+
+</body>
+</html>

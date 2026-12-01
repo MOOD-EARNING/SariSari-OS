@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>Debts | SariSari OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="dashboard.html" class="brand">
+    🏪 SariSari <span class="gold">OS</span>
+  </a>
+
+  <a href="dashboard.html" style="color:#d4af37;text-decoration:none;">
+    ← Dashboard
+  </a>
+</header>
+
+<main class="products-main">
+
+  <h1 class="products-title">
+    💳 Debt <span>Management</span>
+  </h1>
+
+  <p style="color:var(--muted);">
+    Manage customer debts and payments.
+  </p>
+
+  <section class="inventory-summary">
+
+    <div class="service-card">
+      <p>Total Debts</p>
+      <h2 id="totalDebts">₦0.00</h2>
+    </div>
+
+    <div class="service-card">
+      <p>Total Paid</p>
+      <h2 id="totalPaid">₦0.00</h2>
+    </div>
+
+    <div class="service-card">
+      <p>Remaining Balance</p>
+      <h2 id="remainingBalance">₦0.00</h2>
+    </div>
+
+    <div class="service-card">
+      <p>Customers Owing</p>
+      <h2 id="customersOwing">0</h2>
+    </div>
+
+  </section>
+
+  <section class="product-form-section">
+
+    <h2>➕ Record New Debt</h2>
+
+    <form id="debtForm" class="product-form">
+
+      <div class="product-field">
+        <label for="debtCustomer">Customer Name</label>
+        <input
+          type="text"
+          id="debtCustomer"
+          placeholder="Enter customer name"
+          required
+        >
+      </div>
+
+      <div class="product-field">
+        <label for="debtPhone">Phone Number</label>
+        <input
+          type="tel"
+          id="debtPhone"
+          placeholder="Customer phone number"
+          required
+        >
+      </div>
+
+      <div class="product-field">
+        <label for="debtAmount">Debt Amount (₦)</label>
+        <input
+          type="number"
+          id="debtAmount"
+          placeholder="Enter debt amount"
+          min="1"
+          step="0.01"
+          required
+        >
+      </div>
+
+      <div class="product-field">
+        <label for="debtDescription">Description</label>
+        <input
+          type="text"
+          id="debtDescription"
+          placeholder="What did the customer buy?"
+          required
+        >
+      </div>
+
+      <button type="submit">
+        Save Debt
+      </button>
+
+    </form>
+
+    <p id="debtMessage" style="margin-top:15px;"></p>
+
+  </section>
+
+  <section class="my-products-section">
+
+    <h2>📋 Customer Debts</h2>
+
+    <p id="debtsLoading" style="color:var(--muted);">
+      Loading debts...
+    </p>
+
+    <div id="debtsList"></div>
+
+  </section>
+  
+<section class="my-products-section">
+
+  <h2>📜 Payment History</h2>
+
+  <p style="color:var(--muted);">
+    View all customer debt payments.
+  </p>
+
+  <div id="paymentHistoryList"></div>
+
+</section>
+
+
+</main>
+
+<script type="module" src="debts.js"></script>
+
+</body>
+</html>

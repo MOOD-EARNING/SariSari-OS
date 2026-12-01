@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>Sales Receipt | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">
+      🏪 SariSari <span class="gold">OS</span>
+    </a>
+
+    <a href="sales-history.html"
+       class="primary-btn"
+       style="text-decoration:none;">
+      ← Sales History
+    </a>
+  </header>
+
+  <main class="products-main">
+
+    <h1 class="products-title">
+      Sales <span>Receipt</span>
+    </h1>
+
+    <section id="receiptMessage">
+      Loading receipt...
+    </section>
+
+    <section id="receiptContent"
+      class="service-card"
+      style="margin-top:25px;">
+
+      <h2>SariSari OS</h2>
+      <p>Store Sales Receipt</p>
+
+      <hr>
+
+      <div id="receiptDetails"></div>
+
+      <hr>
+
+      <div id="receiptItems"></div>
+
+      <hr>
+
+      <div id="receiptTotals"></div>
+
+      <h3 style="text-align:center;margin-top:25px;">
+        Thank you for your patronage!
+      </h3>
+
+    </section>
+
+    <button id="printReceipt"
+      class="primary-btn"
+      style="width:100%;margin-top:20px;">
+      🖨️ Print / Save PDF
+    </button>
+
+  </main>
+
+  <script type="module" src="receipt.js"></script>
+
+</body>
+</html>

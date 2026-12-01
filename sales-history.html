@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>Sales History | SariSari OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="dashboard.html" class="brand">
+      🏪 SariSari <span class="gold">OS</span>
+    </a>
+
+    <a href="dashboard.html" class="primary-btn"
+       style="text-decoration:none;">
+      ← Dashboard
+    </a>
+  </header>
+
+  <main class="products-main">
+
+    <h1 class="products-title">
+      Sales <span>History</span>
+    </h1>
+
+    <p style="color:var(--muted);">
+      View and manage your store transactions.
+    </p>
+
+    <section class="inventory-summary">
+
+      <div class="service-card">
+        <p>Total Sales</p>
+        <h2 id="totalSales">0</h2>
+      </div>
+
+      <div class="service-card">
+        <p>Total Revenue</p>
+        <h2 id="totalRevenue">₦0.00</h2>
+      </div>
+
+    </section>
+
+    <section class="my-products-section">
+      <h2>🧾 Transaction Records</h2>
+
+      <p id="historyMessage" class="empty-products">
+        Loading sales history...
+      </p>
+
+      <div id="salesHistoryList"></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="sales-history.js"></script>
+
+</body>
+</html>

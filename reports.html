@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>Reports | SariSari OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">S</span>
+      <span>SariSari <b>OS</b></span>
+    </div>
+
+    <a href="dashboard.html" class="menu-btn"
+       style="text-decoration:none;">
+      Dashboard
+    </a>
+  </header>
+
+  <main style="width:100%;max-width:900px;margin:auto;padding:25px 0;">
+
+    <p class="eyebrow">BUSINESS ANALYTICS</p>
+
+    <h1 style="font-size:30px;">📊 Business Reports</h1>
+
+    <p class="subtitle">
+      Monitor your store performance and financial activity.
+    </p>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:25px 0;">
+
+      <div class="service-card">
+        <h3>💰 Total Sales</h3>
+        <h2 id="totalSales">₦0.00</h2>
+      </div>
+
+      <div class="service-card">
+        <h3>💸 Total Expenses</h3>
+        <h2 id="totalExpenses">₦0.00</h2>
+      </div>
+
+      <div class="service-card">
+        <h3>📈 Gross Profit</h3>
+        <h2 id="grossProfit">₦0.00</h2>
+      </div>
+
+      <div class="service-card">
+        <h3>🧾 Transactions</h3>
+        <h2 id="transactionCount">0</h2>
+      </div>
+
+    </section>
+
+    <section class="service-card" style="margin-bottom:20px;">
+
+      <h3>📅 Report Period</h3>
+
+      <label for="reportPeriod">Select Period</label>
+
+      <select id="reportPeriod">
+        <option value="today">Today</option>
+        <option value="week">This Week</option>
+        <option value="month" selected>This Month</option>
+        <option value="year">This Year</option>
+        <option value="all">All Time</option>
+      </select>
+
+      <p id="reportMessage" style="margin-top:15px;"></p>
+
+    </section>
+
+    <section class="service-card">
+
+      <h3>📋 Financial Summary</h3>
+
+      <p>Sales Revenue:
+        <strong id="summarySales">₦0.00</strong>
+      </p>
+
+      <p>Expenses:
+        <strong id="summaryExpenses">₦0.00</strong>
+      </p>
+
+      <p>Gross Profit:
+        <strong id="summaryProfit">₦0.00</strong>
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 SariSari OS</p>
+    <p>Smart Store Management System</p>
+  </footer>
+
+</div>
+
+<script type="module" src="reports.js"></script>
+
+</body>
+</html>

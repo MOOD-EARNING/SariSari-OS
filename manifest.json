@@ -1,0 +1,18 @@
+{
+  "name": "SariSari OS",
+  "short_name": "SariSari",
+  "description": "Smart Store Management System",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071510",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

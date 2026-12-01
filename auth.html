@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+  <title>Account | SariSari OS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">S</span>
+        <span>SariSari <b>OS</b></span>
+      </div>
+    </header>
+
+    <main class="welcome">
+
+      <p class="eyebrow">YOUR STORE, YOUR CONTROL</p>
+
+      <h1 id="formTitle">
+        Create Your<br>
+        <span>Account</span>
+      </h1>
+
+      <p class="subtitle" id="formSubtitle">
+        Register to start managing your store.
+      </p>
+
+      <form id="authForm">
+
+        <div id="nameGroup">
+          <label>Full Name</label>
+          <input id="fullName" type="text"
+            placeholder="Enter your name">
+        </div>
+
+        <label>Email Address</label>
+        <input id="email" type="email"
+          placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input id="password" type="password"
+          placeholder="Enter password" required minlength="6">
+
+        <button class="primary-btn" type="submit"
+          id="submitBtn">
+          Create Account
+        </button>
+
+      </form>
+
+      <p id="authMessage" style="margin-top:20px;"></p>
+
+      <p style="margin-top:25px;color:#9ca9a1;">
+        <span id="switchText">Already have an account?</span>
+        <button type="button" id="switchBtn"
+          style="background:none;border:none;color:#d4af37;font-weight:bold;">
+          Login
+        </button>
+      </p>
+
+    </main>
+
+    <footer>
+      <p>© 2026 SariSari OS</p>
+      <p>Smart Store Management System</p>
+    </footer>
+
+  </div>
+
+  <script type="module" src="auth.js"></script>
+
+</body>
+</html>

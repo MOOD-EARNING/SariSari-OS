@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>Sales / POS | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+
+    <div class="brand">
+      <span class="brand-icon">S</span>
+      <span>SariSari <b>OS</b></span>
+    </div>
+
+    <button class="menu-btn"
+      onclick="location.href='dashboard.html'">
+      ← Back
+    </button>
+
+  </header>
+
+  <main class="sales-main">
+
+    <p class="eyebrow">POINT OF SALE</p>
+
+    <h1 class="sales-title">
+      Sales <span>& POS</span>
+    </h1>
+
+    <p class="subtitle">
+      Record sales, receive payments and manage transactions.
+    </p>
+
+    <!-- PRODUCT SELECTION -->
+
+    <section class="pos-section">
+
+      <h2>🛒 Select Product</h2>
+
+      <form id="salesForm">
+
+        <label for="saleProduct">Choose Product</label>
+
+        <select id="saleProduct" required>
+          <option value="">Loading products...</option>
+        </select>
+
+        <label for="saleQuantity">Quantity</label>
+
+        <input
+          type="number"
+          id="saleQuantity"
+          min="1"
+          step="1"
+          value="1"
+          required
+        >
+
+        <button type="submit" class="primary-btn">
+          + Add to Cart
+        </button>
+
+      </form>
+
+      <p id="salesMessage"></p>
+
+    </section>
+
+    <!-- SHOPPING CART -->
+
+    <section class="pos-section">
+
+      <h2>🧺 Shopping Cart</h2>
+
+      <div id="cartList">
+        <p>Your cart is empty.</p>
+      </div>
+
+      <div class="pos-total">
+        <span>Total Amount</span>
+        <h2 id="cartTotal">₦0.00</h2>
+      </div>
+
+    </section>
+
+    <!-- PAYMENT -->
+
+    <section class="pos-section">
+
+      <h2>💳 Payment</h2>
+
+      <form id="checkoutForm">
+
+        <label for="paymentMethod">Payment Method</label>
+
+        <select id="paymentMethod" required>
+          <option value="Cash">Cash</option>
+          <option value="Transfer">Bank Transfer</option>
+          <option value="POS">POS Terminal</option>
+        </select>
+
+        <label for="amountReceived">Amount Received (₦)</label>
+
+        <input
+          type="number"
+          id="amountReceived"
+          min="0"
+          step="0.01"
+          placeholder="Enter amount received"
+          required
+        >
+
+        <div class="pos-total">
+          <span>Change</span>
+          <h2 id="changeAmount">₦0.00</h2>
+        </div>
+
+        <button type="submit" class="primary-btn">
+          Complete Sale
+        </button>
+
+      </form>
+
+    </section>
+
+    <p id="checkoutMessage"></p>
+
+  </main>
+
+  <footer>
+    <p>© 2026 SariSari OS</p>
+    <p>Smart Store Management System</p>
+  </footer>
+
+</div>
+
+<script type="module" src="sales.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#064e3b">
+  <meta name="description" content="SariSari OS - Smart Store Management System">
+
+  <title>SariSari OS</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="assets/icon-192.png">
+</head>
+
+<body>
+
+  <div id="app">
+
+        <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">S</span>
+        <span>SariSari <b>OS</b></span>
+      </div>
+
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu">☰</button>
+    </header>
+
+    <nav id="homeMenu" class="home-menu" hidden>
+      <a href="dashboard.html">📊 Dashboard</a>
+      <a href="auth.html">🔐 Login / Register</a>
+      <button type="button" id="installAppBtn" class="menu-action-btn" hidden>📲 Install SariSari OS</button>
+    </nav>
+
+
+    <main class="welcome">
+      <p class="eyebrow">SMART STORE MANAGEMENT</p>
+
+      <h1>Welcome to<br>
+        <span>SariSari OS</span>
+      </h1>
+
+      <p class="subtitle">
+        Manage your store. Track your sales.
+        Grow your business.
+      </p>
+
+      <button class="primary-btn" id="getStarted">
+        Get Started →
+      </button>
+    </main>
+    
+
+        <footer class="site-footer">
+      <div class="footer-links">
+        <a href="about.html">About SariSari OS ↗</a>
+        <a href="contact.html">Contact and support ↗</a>
+        <a href="terms.html">Terms and conditions ↗</a>
+        <a href="privacy.html">Privacy policy ↗</a>
+      </div>
+
+      <p class="footer-copy">
+        © 2026 SariSari OS. All rights reserved. Smart Store Management System for small businesses.
+      </p>
+    </footer>
+
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>

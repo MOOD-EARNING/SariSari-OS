@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064e3b">
+
+  <title>Products | SariSari OS</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">S</span>
+      <span>SariSari <b>OS</b></span>
+    </div>
+
+    <button class="menu-btn" onclick="location.href='dashboard.html'">
+      ← Back
+    </button>
+  </header>
+
+  <main class="products-main">
+
+    <p class="eyebrow">INVENTORY MANAGEMENT</p>
+
+    <h1 class="products-title">
+      Products <span>& Stock</span>
+    </h1>
+
+    <p class="subtitle">
+      Manage your store products, prices and stock quantities.
+    </p>
+
+    <!-- INVENTORY SUMMARY -->
+
+    <section class="inventory-summary">
+
+      <div class="service-card">
+        <p>Total Products</p>
+        <h2 id="totalProducts">0</h2>
+      </div>
+
+      <div class="service-card">
+        <p>Total Stock Units</p>
+        <h2 id="totalStock">0</h2>
+      </div>
+
+    </section>
+
+    <!-- ADD PRODUCT -->
+
+    <section class="product-form-section">
+
+      <h2>+ Add New Product</h2>
+
+      <form id="productForm" class="product-form">
+
+        <div class="product-field">
+          <label for="productName">Product Name</label>
+          <input
+            type="text"
+            id="productName"
+            placeholder="e.g. Rice"
+            required
+          >
+        </div>
+
+        <div class="product-field">
+          <label for="productCategory">Category</label>
+          <input
+            type="text"
+            id="productCategory"
+            placeholder="e.g. Food"
+            required
+          >
+        </div>
+
+        <div class="product-field">
+          <label for="costPrice">Cost Price (₦)</label>
+          <input
+            type="number"
+            id="costPrice"
+            placeholder="Purchase price"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+
+        <div class="product-field">
+          <label for="sellingPrice">Selling Price (₦)</label>
+          <input
+            type="number"
+            id="sellingPrice"
+            placeholder="Selling price"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+
+        <div class="product-field">
+          <label for="stockQuantity">Stock Quantity</label>
+          <input
+            type="number"
+            id="stockQuantity"
+            placeholder="Available quantity"
+            min="0"
+            step="1"
+            required
+          >
+        </div>
+
+        <button type="submit" class="primary-btn">
+          + Add Product
+        </button>
+
+      </form>
+
+      <p id="productMessage"></p>
+
+    </section>
+
+    <!-- PRODUCT LIST -->
+
+    <section class="my-products-section">
+
+      <h2>My Products</h2>
+
+      <div id="productsList">
+        <p class="empty-products">
+          Your products will appear here.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 SariSari OS</p>
+    <p>Smart Store Management System</p>
+  </footer>
+
+</div>
+
+<script type="module" src="products.js"></script>
+
+</body>
+</html>
