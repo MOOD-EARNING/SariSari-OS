@@ -31,6 +31,7 @@ const totalProducts = document.getElementById("totalProducts");
 const totalStock = document.getElementById("totalStock");
 
 let currentUser = null;
+let unsubscribeProducts = null;
 
 // Currency formatter
 const naira = new Intl.NumberFormat("en-NG", {
@@ -281,7 +282,9 @@ function loadProducts(uid) {
     orderBy("createdAt", "desc")
   );
 
-  onSnapshot(productsQuery, (snapshot) => {
+  if (unsubscribeProducts) unsubscribeProducts();
+
+  unsubscribeProducts = onSnapshot(productsQuery, (snapshot) => {
 
     productsList.replaceChildren();
 
@@ -406,3 +409,7 @@ stockStatus.style.marginTop = "10px";
   });
 
 }
+
+window.addEventListener("beforeunload", () => {
+  if (unsubscribeProducts) unsubscribeProducts();
+});

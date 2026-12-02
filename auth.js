@@ -27,6 +27,9 @@ const authMessage = document.getElementById("authMessage");
 
 let isLogin = false;
 
+// Full name is required only when registering
+fullName.required = true;
+
 function getDefaultSubmitText() {
   return isLogin ? "Login" : "Create Account";
 }
@@ -77,6 +80,7 @@ switchBtn.addEventListener("click", () => {
   isLogin = !isLogin;
 
   nameGroup.style.display = isLogin ? "none" : "block";
+  fullName.required = !isLogin;
 
   submitBtn.textContent = getDefaultSubmitText();
   submitBtn.disabled = false;
@@ -150,7 +154,6 @@ authForm.addEventListener("submit", async (event) => {
     console.error(error);
     authMessage.style.color = "#ff6b6b";
     authMessage.textContent = getFriendlyAuthMessage(error);
-  } finally {
     resetSubmitButton();
   }
 });

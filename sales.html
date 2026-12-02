@@ -108,9 +108,24 @@
           <option value="Cash">Cash</option>
           <option value="Transfer">Bank Transfer</option>
           <option value="POS">POS Terminal</option>
+          <option value="Credit">Credit (Bashi)</option>
         </select>
 
-        <label for="amountReceived">Amount Received (₦)</label>
+        <div id="creditSection" style="display:none;">
+          <label for="creditCustomer">Customer (Bashi)</label>
+
+          <select id="creditCustomer">
+            <option value="">Select customer</option>
+          </select>
+
+          <p style="color:var(--muted);font-size:14px;">
+            Customer must be saved in
+            <a href="customers.html" style="color:var(--gold);">Customers</a>.
+            The unpaid amount is added to Debts automatically.
+          </p>
+        </div>
+
+        <label for="amountReceived">Amount Received / Deposit (₦)</label>
 
         <input
           type="number"
@@ -124,6 +139,11 @@
         <div class="pos-total">
           <span>Change</span>
           <h2 id="changeAmount">₦0.00</h2>
+        </div>
+
+        <div class="pos-total" id="balanceRow" style="display:none;">
+          <span>Owed (Bashi)</span>
+          <h2 id="balanceDue" style="color:#facc15;">₦0.00</h2>
         </div>
 
         <button type="submit" class="primary-btn">

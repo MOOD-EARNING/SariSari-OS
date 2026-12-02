@@ -74,7 +74,7 @@ async function loadReceipt(uid, id) {
 
     // RECEIPT DETAILS
     const receiptNumber = document.createElement("p");
-    receiptNumber.textContent = "Receipt ID: " + id;
+    receiptNumber.textContent = "Receipt No: " + id.slice(0, 8).toUpperCase();
 
     const date = document.createElement("p");
     date.textContent = "Date: " + saleDate;
@@ -85,12 +85,24 @@ async function loadReceipt(uid, id) {
     const status = document.createElement("p");
     status.textContent = "Status: " + (sale.status || "Unknown");
 
-    receiptDetails.replaceChildren(
-      receiptNumber,
-      date,
-      payment,
-      status
-    );
+    const detailLines = [receiptNumber, date, payment, status];
+
+    if (sale.paymentMethod === "Credit" && sale.customerName) {
+      const customerLine = document.createElement("p");
+      customerLine.textContent = "Customer: " + sale.customerName;
+      detailLines.push(customerLine);
+    }
+
+    if (sale.status === "Voided") {
+      status.style.color = "#ff6b6b";
+
+      const voidLine = document.createElement("p");
+      voidLine.textContent = "VOID - Reason: " + (sale.voidReason || "-");
+      voidLine.style.color = "#ff6b6b";
+      detailLines.push(voidLine);
+    }
+
+    receiptDetails.replaceChildren(...detailLines);
 
     // SOLD PRODUCTS
     receiptItems.replaceChildren();
@@ -124,7 +136,18 @@ async function loadReceipt(uid, id) {
     change.textContent =
       "Change: " + naira.format(Number(sale.change || 0));
 
-    receiptTotals.append(total, received, change);
+    if (sale.paymentMethod === "Credit") {
+      received.textContent =
+        "Deposit Paid: " + naira.format(Number(sale.amountReceived || 0));
+
+      const owed = document.createElement("p");
+      owed.textContent =
+        "Balance Owed: " + naira.format(Number(sale.balanceDue || 0));
+
+      receiptTotals.append(total, received, owed);
+    } else {
+      receiptTotals.append(total, received, change);
+    }
 
   } catch (error) {
     console.error("Receipt loading error:", error);

@@ -25,8 +25,14 @@ const reportMessage = document.getElementById("reportMessage");
 let allSales = [];
 let allExpenses = [];
 
+let unsubscribeSales = null;
+let unsubscribeExpenses = null;
+
 let salesLoaded = false;
 let expensesLoaded = false;
+
+const roundMoney = value =>
+  Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
 const money = amount =>
   new Intl.NumberFormat("en-NG", {
@@ -104,6 +110,7 @@ function calculateReports() {
   const period = reportPeriod.value;
 
   const filteredSales = allSales.filter(sale =>
+    sale.status !== "Voided" &&
     isInPeriod(getSaleDate(sale), period)
   );
 
@@ -132,7 +139,8 @@ function calculateReports() {
     return sum + saleCost;
   }, 0);
 
-  const profit = salesTotal - costTotal - expensesTotal;
+  // Net profit = sales - cost of goods - expenses
+  const profit = roundMoney(salesTotal - costTotal - expensesTotal);
 
   totalSalesEl.textContent = money(salesTotal);
   totalExpensesEl.textContent = money(expensesTotal);
@@ -143,8 +151,17 @@ function calculateReports() {
   summaryExpensesEl.textContent = money(expensesTotal);
   summaryProfitEl.textContent = money(profit);
 
-  reportMessage.textContent =
-    "Reports updated successfully.";
+  // Old sales saved before costPrice was recorded make profit look too high
+  const missingCost = filteredSales.some(sale =>
+    (Array.isArray(sale.items) ? sale.items : []).some(
+      item => item.costPrice === undefined
+    )
+  );
+
+  reportMessage.style.color = missingCost ? "#facc15" : "#10b981";
+  reportMessage.textContent = missingCost
+    ? "Note: some older sales have no cost price, so profit may be higher than the real figure."
+    : "Reports updated successfully.";
 }
 
 reportPeriod.addEventListener("change", calculateReports);
@@ -162,7 +179,10 @@ onAuthStateChanged(auth, user => {
     orderBy("createdAt", "desc")
   );
 
-  onSnapshot(salesQuery, snapshot => {
+  if (unsubscribeSales) unsubscribeSales();
+  if (unsubscribeExpenses) unsubscribeExpenses();
+
+  unsubscribeSales = onSnapshot(salesQuery, snapshot => {
     allSales = snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()
@@ -182,7 +202,7 @@ onAuthStateChanged(auth, user => {
     orderBy("createdAt", "desc")
   );
 
-  onSnapshot(expensesQuery, snapshot => {
+  unsubscribeExpenses = onSnapshot(expensesQuery, snapshot => {
     allExpenses = snapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data()

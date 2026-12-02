@@ -34,6 +34,10 @@ const customersOwingDisplay = document.getElementById("customersOwing");
 let currentUser = null;
 let savingDebt = false;
 
+function roundMoney(value) {
+  return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+}
+
 function formatMoney(amount) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -132,12 +136,16 @@ function loadDebts(uid) {
       const paid = Number(debt.amountPaid) || 0;
       const balance = Number(debt.balance) || 0;
 
-      totalDebts += amount;
-      totalPaid += paid;
-      remainingBalance += balance;
+      const isVoided = debt.status === "Voided";
 
-      if (balance > 0) {
-        customersOwing++;
+      if (!isVoided) {
+        totalDebts += amount;
+        totalPaid += paid;
+        remainingBalance += balance;
+
+        if (balance > 0) {
+          customersOwing++;
+        }
       }
 
       const card = document.createElement("div");
@@ -166,6 +174,10 @@ function loadDebts(uid) {
       const status = document.createElement("p");
       status.textContent = "Status: " + debt.status;
 
+      if (isVoided) {
+        status.style.color = "#ff6b6b";
+      }
+
       const paymentButton = document.createElement("button");
       paymentButton.textContent = "💰 Record Payment";
       paymentButton.style.marginTop = "15px";
@@ -178,7 +190,11 @@ function loadDebts(uid) {
       paymentButton.style.fontWeight = "bold";
       paymentButton.style.cursor = "pointer";
 
-      if (balance <= 0) {
+      if (isVoided) {
+        paymentButton.disabled = true;
+        paymentButton.textContent = "🚫 Voided (sale cancelled)";
+        paymentButton.style.opacity = "0.6";
+      } else if (balance <= 0) {
         paymentButton.disabled = true;
         paymentButton.textContent = "✅ Fully Paid";
       }
@@ -223,7 +239,7 @@ function loadDebts(uid) {
 async function recordDebtPayment(debtId, paymentAmount) {
   if (!currentUser) return;
 
-  const amount = Number(paymentAmount);
+  const amount = roundMoney(paymentAmount);
 
   if (!Number.isFinite(amount) || amount <= 0) {
     alert("Please enter a valid payment amount.");
@@ -255,9 +271,9 @@ async function recordDebtPayment(debtId, paymentAmount) {
         throw new Error("Payment cannot exceed the remaining balance.");
       }
 
-      const newPaid = oldPaid + amount;
-      const newBalance = balance - amount;
-      const newStatus = newBalance === 0 ? "Paid" : "Partially Paid";
+      const newPaid = roundMoney(oldPaid + amount);
+      const newBalance = roundMoney(balance - amount);
+      const newStatus = newBalance <= 0 ? "Paid" : "Partially Paid";
 
       transaction.update(debtRef, {
         amountPaid: newPaid,

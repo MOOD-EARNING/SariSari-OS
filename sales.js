@@ -27,17 +27,31 @@ const paymentMethod = document.getElementById("paymentMethod");
 const salesMessage = document.getElementById("salesMessage");
 const checkoutMessage = document.getElementById("checkoutMessage");
 
+const creditSection = document.getElementById("creditSection");
+const creditCustomer = document.getElementById("creditCustomer");
+const balanceRow = document.getElementById("balanceRow");
+const balanceDue = document.getElementById("balanceDue");
+
+const LOW_STOCK_LEVEL = 5;
+
 let currentUser = null;
 let availableProducts = [];
 let cart = [];
 let unsubscribeProducts = null;
 let processingSale = false;
+let customersData = [];
+let unsubscribeCustomers = null;
 
 // Currency
 const naira = new Intl.NumberFormat("en-NG", {
   style: "currency",
   currency: "NGN"
 });
+
+// Round money to 2 decimals to avoid floating point errors
+function roundMoney(value) {
+  return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+}
 
 function showMessage(element, message, color = "#9ca9a1") {
   element.textContent = message;
@@ -53,7 +67,69 @@ onAuthStateChanged(auth, (user) => {
 
   currentUser = user;
   loadAvailableProducts(user.uid);
+  loadCustomers(user.uid);
 });
+
+function isCreditSale() {
+  return paymentMethod.value === "Credit";
+}
+
+// LOAD CUSTOMERS (for credit sales)
+function loadCustomers(uid) {
+  if (unsubscribeCustomers) {
+    unsubscribeCustomers();
+  }
+
+  unsubscribeCustomers = onSnapshot(
+    collection(db, "users", uid, "customers"),
+    (snapshot) => {
+      customersData = snapshot.docs
+        .map((item) => ({ id: item.id, ...item.data() }))
+        .sort((a, b) =>
+          String(a.name || "").localeCompare(String(b.name || ""))
+        );
+
+      const selected = creditCustomer.value;
+
+      creditCustomer.replaceChildren();
+
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = customersData.length
+        ? "Select customer"
+        : "No customers yet - add one first";
+      creditCustomer.appendChild(placeholder);
+
+      customersData.forEach((customer) => {
+        const option = document.createElement("option");
+        option.value = customer.id;
+        option.textContent = `${customer.name} - ${customer.phone}`;
+        creditCustomer.appendChild(option);
+      });
+
+      if (customersData.some((item) => item.id === selected)) {
+        creditCustomer.value = selected;
+      }
+    },
+    (error) => {
+      console.error("Customers loading error:", error);
+    }
+  );
+}
+
+// SHOW / HIDE CREDIT FIELDS
+function toggleCreditUI() {
+  const credit = isCreditSale();
+
+  creditSection.style.display = credit ? "block" : "none";
+  balanceRow.style.display = credit ? "" : "none";
+  amountReceived.required = !credit;
+  amountReceived.placeholder = credit
+    ? "Deposit paid now (0 if none)"
+    : "Enter amount received";
+
+  updateChange();
+}
 
 // LOAD INVENTORY PRODUCTS
 function loadAvailableProducts(uid) {
@@ -85,7 +161,8 @@ function loadAvailableProducts(uid) {
       const option = document.createElement("option");
       option.value = product.id;
       option.textContent =
-        `${product.name} - ${naira.format(product.sellingPrice)} (Stock: ${product.stockQuantity})`;
+        `${product.name} - ${naira.format(product.sellingPrice)} (Stock: ${product.stockQuantity})` +
+        (product.stockQuantity > 0 && product.stockQuantity <= LOW_STOCK_LEVEL ? " ⚠️ Low" : "");
       option.disabled = product.stockQuantity <= 0;
       saleProduct.appendChild(option);
     });
@@ -232,20 +309,28 @@ function renderCart() {
   updateChange();
 }
 
-// UPDATE CHANGE
+// UPDATE CHANGE / BALANCE OWED
 function updateChange() {
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
+  const total = roundMoney(
+    cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
   );
+
+  const received = Number(amountReceived.value) || 0;
+
+  if (isCreditSale()) {
+    changeAmount.textContent = naira.format(0);
+    balanceDue.textContent = naira.format(
+      total > received ? roundMoney(total - received) : 0
+    );
+    return;
+  }
 
   if (total === 0) {
     changeAmount.textContent = naira.format(0);
     return;
   }
 
-  const received = Number(amountReceived.value);
-  const change = Number.isFinite(received) ? received - total : 0;
+  const change = roundMoney(received - total);
 
   changeAmount.textContent = naira.format(
     change > 0 ? change : 0
@@ -253,6 +338,7 @@ function updateChange() {
 }
 
 amountReceived.addEventListener("input", updateChange);
+paymentMethod.addEventListener("change", toggleCreditUI);
 
 // COMPLETE SALE
 checkoutForm.addEventListener("submit", async (event) => {
@@ -270,24 +356,59 @@ checkoutForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  const total = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
+  const total = roundMoney(
+    cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
   );
 
-  const received = Number(amountReceived.value);
+  const method = paymentMethod.value;
+  const isCredit = method === "Credit";
 
-  if (!Number.isFinite(received) || received < total) {
-    showMessage(
-      checkoutMessage,
-      "Amount received is not enough.",
-      "#ff6b6b"
+  let customer = null;
+  let received;
+
+  if (isCredit) {
+    customer = customersData.find(
+      (item) => item.id === creditCustomer.value
     );
-    return;
+
+    if (!customer) {
+      showMessage(
+        checkoutMessage,
+        "Please select a customer for a credit sale.",
+        "#ff6b6b"
+      );
+      return;
+    }
+
+    received = roundMoney(Number(amountReceived.value || 0));
+
+    if (!Number.isFinite(received) || received < 0) {
+      showMessage(checkoutMessage, "Enter a valid deposit amount.", "#ff6b6b");
+      return;
+    }
+
+    if (received >= total) {
+      showMessage(
+        checkoutMessage,
+        "Deposit must be less than the total. For full payment use Cash, Transfer or POS.",
+        "#ff6b6b"
+      );
+      return;
+    }
+  } else {
+    received = roundMoney(Number(amountReceived.value));
+
+    if (!Number.isFinite(received) || received < total) {
+      showMessage(
+        checkoutMessage,
+        "Amount received is not enough.",
+        "#ff6b6b"
+      );
+      return;
+    }
   }
 
   const saleItems = cart.map(item => ({ ...item }));
-  const method = paymentMethod.value;
 
   processingSale = true;
 
@@ -347,8 +468,21 @@ checkoutForm.addEventListener("submit", async (event) => {
           name: latestProduct.name,
           price: latestProduct.sellingPrice,
           quantity: item.quantity,
-          subtotal: latestProduct.sellingPrice * item.quantity
+          subtotal: roundMoney(latestProduct.sellingPrice * item.quantity)
         });
+      }
+
+      // Verified total, calculated from the latest prices in the database
+      const verifiedTotal = roundMoney(
+        verifiedItems.reduce((sum, item) => sum + item.subtotal, 0)
+      );
+
+      if (!isCredit && received < verifiedTotal) {
+        throw new Error("Amount received is not enough.");
+      }
+
+      if (isCredit && received >= verifiedTotal) {
+        throw new Error("Deposit must be less than the total amount.");
       }
 
       for (let i = 0; i < saleItems.length; i++) {
@@ -361,24 +495,51 @@ checkoutForm.addEventListener("submit", async (event) => {
       }
 
       const salesRef = doc(
-        collection(
-          db,
-          "users",
-          currentUser.uid,
-          "sales"
-        )
+        collection(db, "users", currentUser.uid, "sales")
       );
 
-      transaction.set(salesRef, {
+      const saleData = {
         ownerUid: currentUser.uid,
         items: verifiedItems,
-        totalAmount: total,
+        totalAmount: verifiedTotal,
         amountReceived: received,
-        change: received - total,
+        change: isCredit ? 0 : roundMoney(received - verifiedTotal),
         paymentMethod: method,
         status: "Completed",
         createdAt: serverTimestamp()
-      });
+      };
+
+      if (isCredit) {
+        const owed = roundMoney(verifiedTotal - received);
+
+        const debtRef = doc(
+          collection(db, "users", currentUser.uid, "debts")
+        );
+
+        const itemsText = verifiedItems
+          .map((item) => `${item.name} x${item.quantity}`)
+          .join(", ");
+
+        transaction.set(debtRef, {
+          ownerUid: currentUser.uid,
+          customerName: customer.name,
+          customerPhone: customer.phone,
+          amount: owed,
+          amountPaid: 0,
+          balance: owed,
+          description: ("Credit sale: " + itemsText).slice(0, 300),
+          status: "Unpaid",
+          saleId: salesRef.id,
+          createdAt: serverTimestamp()
+        });
+
+        saleData.customerName = customer.name;
+        saleData.customerPhone = customer.phone;
+        saleData.debtId = debtRef.id;
+        saleData.balanceDue = owed;
+      }
+
+      transaction.set(salesRef, saleData);
     });
 
     cart = [];
@@ -386,11 +547,14 @@ checkoutForm.addEventListener("submit", async (event) => {
     salesForm.reset();
     saleQuantity.value = 1;
 
+    toggleCreditUI();
     renderCart();
 
     showMessage(
       checkoutMessage,
-      "Sale completed successfully! Inventory updated.",
+      isCredit
+        ? "Credit sale saved! Debt recorded for " + customer.name + "."
+        : "Sale completed successfully! Inventory updated.",
       "#10b981"
     );
 
@@ -412,5 +576,9 @@ checkoutForm.addEventListener("submit", async (event) => {
 window.addEventListener("beforeunload", () => {
   if (unsubscribeProducts) {
     unsubscribeProducts();
+  }
+
+  if (unsubscribeCustomers) {
+    unsubscribeCustomers();
   }
 });

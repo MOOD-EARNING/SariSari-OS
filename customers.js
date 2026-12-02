@@ -39,6 +39,13 @@ let editingCustomerId = null;
 let unsubscribeCustomers = null;
 let savingCustomer = false;
 
+// PHONE CHECK (digits, spaces, +, -, brackets; 7-15 digits)
+function isValidPhone(phone) {
+  if (!/^[0-9+\-()\s]+$/.test(phone)) return false;
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 7 && digits.length <= 15;
+}
+
 // MESSAGE
 function showMessage(message, color = "#10b981") {
   customerMessage.textContent = message;
@@ -153,6 +160,26 @@ customerForm.addEventListener("submit", async (event) => {
 
   if (!name || !phone) {
     showMessage("Please enter customer name and phone number.", "#ff6b6b");
+    return;
+  }
+
+  if (!isValidPhone(phone)) {
+    showMessage("Please enter a valid phone number.", "#ff6b6b");
+    return;
+  }
+
+  const normalizedPhone = phone.replace(/\D/g, "");
+  const duplicate = customers.find(
+    (item) =>
+      item.id !== editingCustomerId &&
+      String(item.phone || "").replace(/\D/g, "") === normalizedPhone
+  );
+
+  if (duplicate) {
+    showMessage(
+      "A customer with this phone number already exists: " + duplicate.name,
+      "#ff6b6b"
+    );
     return;
   }
 

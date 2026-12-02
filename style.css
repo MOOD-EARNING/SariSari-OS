@@ -616,3 +616,31 @@ form select:focus {
   font-size: 13px;
   line-height: 1.6;
 }
+
+/* ===== Print styles (receipt) ===== */
+@media print {
+  html, body, #app {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .topbar,
+  footer,
+  #printReceipt,
+  #receiptMessage {
+    display: none !important;
+  }
+
+  .service-card {
+    background: #fff !important;
+    color: #000 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .service-card h2,
+  .service-card h3,
+  .service-card p {
+    color: #000 !important;
+  }
+}

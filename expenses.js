@@ -34,6 +34,20 @@ const lastExpenseDisplay = document.getElementById("lastExpense");
 
 let currentUser = null;
 
+// Check that a YYYY-MM-DD string is a real calendar date
+function isValidDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  );
+}
+
 function formatMoney(amount) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -77,7 +91,8 @@ expenseForm.addEventListener("submit", async (event) => {
     !Number.isFinite(amount) ||
     amount <= 0 ||
     !description ||
-    !date
+    !date ||
+    !isValidDate(date)
   ) {
     expenseMessage.textContent = "Please enter valid expense details.";
     expenseMessage.style.color = "#ff6b6b";
@@ -173,7 +188,7 @@ function loadExpenses(uid) {
 
       const amountText = document.createElement("h2");
       amountText.textContent = formatMoney(amount);
-      amountText.style.color = "#45e6a0";
+      amountText.style.color = "#ff6b6b";
 
       const description = document.createElement("p");
       description.textContent = "📝 " + expense.description;
@@ -270,8 +285,13 @@ async function editExpense(expenseId, expense) {
 
   if (newDate === null) return;
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(newDate)) {
-    alert("Please enter a valid date in YYYY-MM-DD format.");
+  if (!isValidDate(newDate.trim())) {
+    alert("Please enter a real date in YYYY-MM-DD format.");
+    return;
+  }
+
+  if (!newDescription.trim()) {
+    alert("Description cannot be empty.");
     return;
   }
 
@@ -281,7 +301,7 @@ async function editExpense(expenseId, expense) {
       {
         amount: amount,
         description: newDescription.trim(),
-        expenseDate: newDate
+        expenseDate: newDate.trim()
       }
     );
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "sarisari-os-v3";
+const CACHE_NAME = "sarisari-os-v6";
 
 const FILES_TO_CACHE = [
   "./",
@@ -19,7 +19,7 @@ const FILES_TO_CACHE = [
   "./privacy.html",
   "./style.css",
   "./app.js",
-  "./firebase-config.js",
+  "./firebase.js",
   "./auth.js",
   "./dashboard.js",
   "./products.js",
@@ -31,70 +31,68 @@ const FILES_TO_CACHE = [
   "./expenses.js",
   "./reports.js",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./SariSari-OS.png"
 ];
 
-// Install: Cache core app files
+// Install: cache each file separately so one missing file
+// does not break the whole installation.
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        FILES_TO_CACHE.map((file) =>
+          cache.add(file).catch((error) => {
+            console.warn("Not cached:", file, error);
+          })
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
 
-// Activate: Clean up old caches
+// Activate: remove old caches
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      );
-    })
+    caches.keys().then((names) =>
+      Promise.all(
+        names
+          .filter((name) => name !== CACHE_NAME)
+          .map((name) => caches.delete(name))
+      )
+    )
   );
   self.clients.claim();
 });
 
-// Fetch: Serve from cache first, fallback to network
+// Fetch: network first (so updates always arrive), cache as offline fallback
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") {
-    return;
-  }
+  const request = event.request;
+
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+
+  // Only handle same-origin files; let Firebase/Google requests pass through
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(event.request)
-        .then((networkResponse) => {
-          if (
-            !networkResponse ||
-            networkResponse.status !== 200 ||
-            networkResponse.type !== "basic"
-          ) {
-            return networkResponse;
-          }
-
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-
-          return networkResponse;
-        })
-        .catch(() => {
-          if (event.request.mode === "navigate") {
+    fetch(request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const copy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return networkResponse;
+      })
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === "navigate") {
             return caches.match("./index.html");
           }
-        });
-    })
+          return Response.error();
+        })
+      )
   );
 });
