@@ -1,3 +1,5 @@
+import "./i18n.js";
+
 const getStarted = document.getElementById("getStarted");
 const menuBtn = document.getElementById("menuBtn");
 const homeMenu = document.getElementById("homeMenu");

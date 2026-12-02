@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -49,10 +50,7 @@ function isValidDate(value) {
 }
 
 function formatMoney(amount) {
-  return new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN"
-  }).format(amount);
+  return formatCurrency(amount);
 }
 
 // Set today's date automatically

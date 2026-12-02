@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 import { auth, db } from "./firebase.js";
 
 import {
@@ -39,10 +40,7 @@ function roundMoney(value) {
 }
 
 function formatMoney(amount) {
-  return new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN"
-  }).format(amount);
+  return formatCurrency(amount);
 }
 
 onAuthStateChanged(auth, (user) => {

@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -18,10 +19,7 @@ const receiptTotals = document.getElementById("receiptTotals");
 const printReceipt = document.getElementById("printReceipt");
 
 // CURRENCY FORMAT
-const naira = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN"
-});
+const naira = { format: formatCurrency };
 
 // GET SALE ID FROM URL
 const params = new URLSearchParams(window.location.search);

@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -34,10 +35,7 @@ let currentUser = null;
 let unsubscribeProducts = null;
 
 // Currency formatter
-const naira = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN"
-});
+const naira = { format: formatCurrency };
 
 // Check Authentication
 onAuthStateChanged(auth, (user) => {

@@ -451,7 +451,8 @@ form button:disabled {
    SARISARI OS - SELECT & POS STYLES
 ================================= */
 
-form select {
+form select,
+#currencySelect {
   width: 100%;
   padding: 15px;
   border: 1px solid #ffffff25;
@@ -462,7 +463,8 @@ form select {
   outline: none;
 }
 
-form select:focus {
+form select:focus,
+#currencySelect:focus {
   border-color: var(--green-light);
   background: #123122;
 }
@@ -642,5 +644,55 @@ form select:focus {
   .service-card h3,
   .service-card p {
     color: #000 !important;
+  }
+}
+
+/* ===== Top bar: keep logo, language picker and buttons on screen ===== */
+.topbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topbar .brand {
+  min-width: 0;
+}
+
+.topbar .menu-btn {
+  white-space: nowrap;
+  font-size: 16px;
+  padding: 9px 12px;
+}
+
+#langSelect {
+  max-width: 120px;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 10px 0;
+  }
+
+  .topbar .brand {
+    font-size: 18px;
+    gap: 8px;
+  }
+
+  .topbar .brand-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 19px;
+  }
+
+  #langSelect {
+    max-width: 100px;
+    padding: 5px 6px !important;
+    font-size: 12px !important;
+    margin-right: 0 !important;
+  }
+
+  .topbar .menu-btn {
+    font-size: 14px;
+    padding: 8px 10px;
   }
 }

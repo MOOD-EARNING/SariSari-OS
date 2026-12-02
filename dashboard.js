@@ -1,5 +1,6 @@
 
 import { auth, db } from "./firebase.js";
+import { CURRENCIES, getCurrencyCode, setCurrencyCode } from "./currency.js";
 
 import {
   onAuthStateChanged,
@@ -9,6 +10,7 @@ import {
 import {
   doc,
   getDoc,
+  updateDoc,
   collection,
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
@@ -140,3 +142,50 @@ logoutBtn.addEventListener("click", async () => {
   }
 
 });
+
+
+// STORE CURRENCY SETTINGS
+const currencySelect = document.getElementById("currencySelect");
+const saveCurrencyBtn = document.getElementById("saveCurrencyBtn");
+const currencyMessage = document.getElementById("currencyMessage");
+
+if (currencySelect) {
+  CURRENCIES.forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item.code;
+    option.textContent = `${item.name} (${item.code})`;
+    currencySelect.appendChild(option);
+  });
+
+  currencySelect.value = getCurrencyCode();
+}
+
+if (saveCurrencyBtn) {
+  saveCurrencyBtn.addEventListener("click", async () => {
+    const user = auth.currentUser;
+
+    if (!user) return;
+
+    saveCurrencyBtn.disabled = true;
+    currencyMessage.style.color = "";
+    currencyMessage.textContent = "Saving...";
+
+    try {
+      await updateDoc(doc(db, "users", user.uid), {
+        currency: currencySelect.value
+      });
+
+      setCurrencyCode(currencySelect.value);
+
+      currencyMessage.style.color = "#10b981";
+      currencyMessage.textContent = "Currency saved.";
+
+      setTimeout(() => window.location.reload(), 600);
+    } catch (error) {
+      console.error("Currency save error:", error);
+      currencyMessage.style.color = "#ff6b6b";
+      currencyMessage.textContent = "Could not save currency. Try again.";
+      saveCurrencyBtn.disabled = false;
+    }
+  });
+}

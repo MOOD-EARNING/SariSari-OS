@@ -1,4 +1,5 @@
 import { auth, db } from "./firebase.js";
+import { CURRENCIES, setCurrencyCode } from "./currency.js";
 
 import {
   createUserWithEmailAndPassword,
@@ -14,6 +15,16 @@ import {
 
 const authForm = document.getElementById("authForm");
 const fullName = document.getElementById("fullName");
+const currencySelect = document.getElementById("currency");
+
+CURRENCIES.forEach((item) => {
+  const option = document.createElement("option");
+  option.value = item.code;
+  option.textContent = `${item.name} (${item.code})`;
+  currencySelect.appendChild(option);
+});
+
+currencySelect.value = "NGN";
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 
@@ -46,7 +57,7 @@ function getFriendlyAuthMessage(error) {
     error?.code === "auth/network-request-failed" ||
     String(error?.message || "").includes("auth/network-request-failed")
   ) {
-    return "No internet connection/Unstable connection";
+    return "Check your internet connection!";
   }
 
   switch (error?.code) {
@@ -145,8 +156,11 @@ authForm.addEventListener("submit", async (event) => {
         name: name,
         email: user.email,
         role: "owner",
+        currency: currencySelect.value,
         createdAt: serverTimestamp()
       });
+
+      setCurrencyCode(currencySelect.value);
     }
 
     window.location.href = "dashboard.html";

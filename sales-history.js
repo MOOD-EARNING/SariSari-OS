@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -23,10 +24,7 @@ const historyMessage = document.getElementById("historyMessage");
 const salesHistoryList = document.getElementById("salesHistoryList");
 
 // CURRENCY FORMAT
-const naira = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN"
-});
+const naira = { format: formatCurrency };
 
 let unsubscribeSales = null;
 let currentUser = null;

@@ -1,4 +1,4 @@
-const CACHE_NAME = "sarisari-os-v6";
+const CACHE_NAME = "sarisari-os-v9";
 
 const FILES_TO_CACHE = [
   "./",
@@ -20,6 +20,9 @@ const FILES_TO_CACHE = [
   "./style.css",
   "./app.js",
   "./firebase.js",
+  "./currency.js",
+  "./i18n.js",
+  "./i18n-tl.js",
   "./auth.js",
   "./dashboard.js",
   "./products.js",
@@ -31,7 +34,7 @@ const FILES_TO_CACHE = [
   "./expenses.js",
   "./reports.js",
   "./manifest.json",
-  "./SariSari-OS.png"
+  "./assets/icon-192.png"
 ];
 
 // Install: cache each file separately so one missing file

@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 
 import { auth, db } from "./firebase.js";
 
@@ -35,10 +36,7 @@ const roundMoney = value =>
   Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
 const money = amount =>
-  new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN"
-  }).format(amount || 0);
+  formatCurrency(amount || 0);
 
 function getExpenseDate(expense) {
   if (expense.expenseDate) {

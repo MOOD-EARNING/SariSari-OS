@@ -1,3 +1,4 @@
+import { formatCurrency } from "./currency.js";
 import { auth, db } from "./firebase.js";
 
 import {
@@ -43,10 +44,7 @@ let customersData = [];
 let unsubscribeCustomers = null;
 
 // Currency
-const naira = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN"
-});
+const naira = { format: formatCurrency };
 
 // Round money to 2 decimals to avoid floating point errors
 function roundMoney(value) {
