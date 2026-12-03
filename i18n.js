@@ -693,6 +693,9 @@ function addLanguagePicker() {
 function startTranslator() {
   document.documentElement.lang = language;
 
+  // The app translates itself, so stop the browser asking to translate the page
+  document.documentElement.setAttribute("translate", "no");
+
   if (!document.getElementById("langSelect")) {
     addLanguagePicker();
   }
